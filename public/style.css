@@ -1,0 +1,206 @@
+/* 基礎重設與變數定義 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: #121214; /* 科技深黑 */
+    color: #e2e8f0;            /* 舒適淺灰文字 */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 主容器 */
+.container {
+    width: 100%;
+    max-width: 500px; /* 限制寬度，在筆電上不會過寬，在手機上剛好滿版 */
+    background-color: #1a1a1e;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #2a2a32;
+}
+
+/* 標題與文字樣式 */
+h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    text-align: center;
+    color: #ffffff;
+}
+
+h2 {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #888896;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* 視圖切換的核心：隱藏類別 */
+.view {
+    display: block;
+}
+
+.hidden {
+    display: none !important; /* 加上 !important 確保強制隱藏 */
+}
+
+/* 頂部工具列 */
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2a2a32;
+}
+
+/* 卡片區塊 */
+.card {
+    background-color: #222227;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.6;
+    color: #b3b3c2;
+    font-size: 15px;
+}
+
+.highlight {
+    color: #10b981; /* 閃電綠 */
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* 按鈕樣式組合 */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-coach {
+    background-color: #3b82f6; /* 霓虹藍 */
+    color: white;
+}
+
+.btn-coach:hover { background-color: #2563eb; }
+
+.btn-rider {
+    background-color: #10b981; /* 閃電綠 */
+    color: white;
+}
+
+.btn-rider:hover { background-color: #059669; }
+
+.btn-secondary {
+    background-color: #3f3f46;
+    color: #e4e4e7;
+    width: auto;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-secondary:hover { background-color: #52525b; }
+/* ================= 教練看板專屬樣式 ================= */
+
+/* CSS Grid 容器：自動分配欄位，確保手機和筆電都好看 */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* 獨立的學員卡片 */
+.rider-card {
+    background-color: #222227;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    padding: 15px;
+    transition: all 0.3s ease; /* 讓變色過程平滑 */
+}
+
+/* 學員名字 */
+.rider-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 1px solid #3f3f46;
+    padding-bottom: 5px;
+}
+
+/* 數據列 */
+.data-row {
+    font-size: 14px;
+    color: #b3b3c2;
+    margin-bottom: 5px;
+}
+
+.data-row span {
+    color: #10b981;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* 斷線 / 停止狀態 (3秒沒收到資料時套用) */
+.rider-card.offline {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    border-color: #ef4444; /* 邊框變微紅色警示 */
+}
+/* ================= 放大版個人儀表板專屬樣式 ================= */
+.stats-board {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.stat-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #3f3f46;
+}
+
+.stat-box:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #888896;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 42px; /* 超大字體 */
+    font-weight: bold;
+    color: #10b981;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.3); /* 微微發光的科技感 */
+}
